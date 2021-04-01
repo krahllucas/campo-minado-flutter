@@ -88,18 +88,21 @@ class _CampoMinadoAppState extends State<CampoMinadoApp> {
         ),
         body: Container(
           color: MyColors.ocean_blue,
-          child: LayoutBuilder(
-            builder: (ctx, constraints) {
-              return TabuleiroWidget(
-                tabuleiro: _getTabuleiro(
-                  constraints.maxWidth,
-                  constraints.maxHeight,
-                  _qtdBombas,
-                ),
-                onAbrir: _abrir,
-                onAlternarMarcacao: _alternarMarcacao,
-              );
-            },
+          child: Padding(
+            padding: const EdgeInsets.all(5.0),
+            child: LayoutBuilder(
+              builder: (ctx, constraints) {
+                return TabuleiroWidget(
+                  tabuleiro: _getTabuleiro(
+                    constraints.maxWidth,
+                    constraints.maxHeight,
+                    _qtdBombas,
+                  ),
+                  onAbrir: _abrir,
+                  onAlternarMarcacao: _alternarMarcacao,
+                );
+              },
+            ),
           ),
         ),
       ),
