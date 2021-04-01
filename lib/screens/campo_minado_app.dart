@@ -3,6 +3,7 @@ import 'package:campominado/components/tabuleiro_widget.dart';
 import 'package:campominado/models/campo.dart';
 import 'package:campominado/models/explosao_exception.dart';
 import 'package:campominado/models/tabuleiro.dart';
+import 'package:campominado/utils/myColors.dart';
 import 'package:flutter/material.dart';
 
 class CampoMinadoApp extends StatefulWidget {
@@ -86,7 +87,7 @@ class _CampoMinadoAppState extends State<CampoMinadoApp> {
           onChangeQTDMinas: _changeQTDMinas,
         ),
         body: Container(
-          color: Colors.grey,
+          color: MyColors.ocean_blue,
           child: LayoutBuilder(
             builder: (ctx, constraints) {
               return TabuleiroWidget(

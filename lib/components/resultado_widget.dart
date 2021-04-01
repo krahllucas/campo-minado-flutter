@@ -1,3 +1,4 @@
+import 'package:campominado/utils/myColors.dart';
 import 'package:flutter/material.dart';
 
 class ResultadoWidget extends StatelessWidget implements PreferredSizeWidget {
@@ -15,11 +16,11 @@ class ResultadoWidget extends StatelessWidget implements PreferredSizeWidget {
 
   Color _getCor() {
     if (venceu == null) {
-      return Colors.yellow;
+      return MyColors.cultured;
     } else if (venceu) {
-      return Colors.green[300];
+      return MyColors.pistachio;
     } else {
-      return Colors.red[300];
+      return MyColors.red_salsa;
     }
   }
 
@@ -36,24 +37,41 @@ class ResultadoWidget extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.grey,
+      color: MyColors.ocean_blue,
       child: SafeArea(
         child: Container(
           padding: EdgeInsets.all(10),
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              DropdownButton<int>(
-                value: qtdBombas,
-                icon: Icon(Icons.arrow_downward),
-                onChanged: onChangeQTDMinas,
-                items: <int>[3, 5, 10, 15, 20].map<DropdownMenuItem<int>>(
-                  (e) {
-                    return DropdownMenuItem(
-                      value: e,
-                      child: Text(e.toString()),
-                    );
-                  },
-                ).toList(),
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: Row(
+                  children: [
+                    DropdownButton<int>(
+                      iconEnabledColor: MyColors.cultured,
+                      style: TextStyle(
+                        color: MyColors.cultured,
+                      ),
+                      value: qtdBombas,
+                      dropdownColor: MyColors.ocean_blue,
+                      icon: Icon(Icons.arrow_downward),
+                      onChanged: onChangeQTDMinas,
+                      items: <int>[3, 5, 10, 15, 20].map<DropdownMenuItem<int>>(
+                        (e) {
+                          return DropdownMenuItem(
+                            value: e,
+                            child: Text('$e Minas'),
+                          );
+                        },
+                      ).toList(),
+                      underline: Container(
+                        height: 2,
+                        color: MyColors.cultured,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               CircleAvatar(
                 backgroundColor: _getCor(),
