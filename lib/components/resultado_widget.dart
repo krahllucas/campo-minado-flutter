@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 
 class ResultadoWidget extends StatelessWidget implements PreferredSizeWidget {
+  final int qtdBombas;
   final bool venceu;
   final Function onReiniciar;
+  final Function onChangeQTDMinas;
 
   ResultadoWidget({
+    @required this.qtdBombas,
     @required this.venceu,
     @required this.onReiniciar,
+    @required this.onChangeQTDMinas,
   });
 
   Color _getCor() {
@@ -36,17 +40,34 @@ class ResultadoWidget extends StatelessWidget implements PreferredSizeWidget {
       child: SafeArea(
         child: Container(
           padding: EdgeInsets.all(10),
-          child: CircleAvatar(
-            backgroundColor: _getCor(),
-            child: IconButton(
-              padding: EdgeInsets.all(0),
-              icon: Icon(
-                _getIcon(),
-                color: Colors.black,
-                size: 35,
+          child: Column(
+            children: [
+              DropdownButton<int>(
+                value: qtdBombas,
+                icon: Icon(Icons.arrow_downward),
+                onChanged: onChangeQTDMinas,
+                items: <int>[3, 5, 10, 15, 20].map<DropdownMenuItem<int>>(
+                  (e) {
+                    return DropdownMenuItem(
+                      value: e,
+                      child: Text(e.toString()),
+                    );
+                  },
+                ).toList(),
               ),
-              onPressed: onReiniciar,
-            ),
+              CircleAvatar(
+                backgroundColor: _getCor(),
+                child: IconButton(
+                  padding: EdgeInsets.all(0),
+                  icon: Icon(
+                    _getIcon(),
+                    color: Colors.black,
+                    size: 35,
+                  ),
+                  onPressed: onReiniciar,
+                ),
+              ),
+            ],
           ),
         ),
       ),

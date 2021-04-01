@@ -13,6 +13,7 @@ class CampoMinadoApp extends StatefulWidget {
 class _CampoMinadoAppState extends State<CampoMinadoApp> {
   bool _venceu;
   Tabuleiro _tabuleiro;
+  int _qtdBombas = 3;
 
   void _reiniciar() {
     setState(() {
@@ -48,16 +49,27 @@ class _CampoMinadoAppState extends State<CampoMinadoApp> {
     });
   }
 
-  Tabuleiro _getTabuleiro(double largura, double altura) {
-    if (_tabuleiro == null) {
+  void _changeQTDMinas(value) {
+    print('change');
+    print(value);
+    print('state');
+    _qtdBombas = value;
+    print(_qtdBombas);
+    _reiniciar();
+  }
+
+  Tabuleiro _getTabuleiro(double largura, double altura, int qtdeBombas) {
+    if (_tabuleiro == null || _tabuleiro.qtdeBombas != qtdeBombas) {
       int qtdeColunas = 15;
       double tamanhoCampo = largura / qtdeColunas;
       int qtdeLinhas = (altura / tamanhoCampo).floor();
+      print('gettabuleiro');
+      print(_qtdBombas);
 
       _tabuleiro = Tabuleiro(
         linhas: qtdeLinhas,
         colunas: qtdeColunas,
-        qtdeBombas: 10,
+        qtdeBombas: qtdeBombas,
       );
     }
     return _tabuleiro;
@@ -68,8 +80,10 @@ class _CampoMinadoAppState extends State<CampoMinadoApp> {
     return MaterialApp(
       home: Scaffold(
         appBar: ResultadoWidget(
+          qtdBombas: _qtdBombas,
           venceu: _venceu,
           onReiniciar: _reiniciar,
+          onChangeQTDMinas: _changeQTDMinas,
         ),
         body: Container(
           color: Colors.grey,
@@ -79,6 +93,7 @@ class _CampoMinadoAppState extends State<CampoMinadoApp> {
                 tabuleiro: _getTabuleiro(
                   constraints.maxWidth,
                   constraints.maxHeight,
+                  _qtdBombas,
                 ),
                 onAbrir: _abrir,
                 onAlternarMarcacao: _alternarMarcacao,
